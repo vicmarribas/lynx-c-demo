@@ -1,0 +1,4 @@
+lynx-c-demo
+*.o
+vendor/
+.env

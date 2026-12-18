@@ -1,0 +1,14 @@
+# Datadog Agent for the demo. The C app runs natively on the Mac and sends traces to localhost:8126.
+# Usage:  export DD_API_KEY=<your key>   (never commit it)   then   docker compose up -d
+services:
+  datadog-agent:
+    image: gcr.io/datadoghq/agent:7
+    container_name: dd-agent
+    environment:
+      - DD_API_KEY=${DD_API_KEY:?set DD_API_KEY in your shell or .env}
+      - DD_SITE=${DD_SITE:-datadoghq.com}
+      - DD_APM_ENABLED=true
+      - DD_APM_NON_LOCAL_TRAFFIC=true
+      - DD_HOSTNAME=lynx-demo-mac
+    ports:
+      - "8126:8126/tcp"
